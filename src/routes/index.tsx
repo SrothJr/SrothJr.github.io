@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Download, ExternalLink, MapPin, Trophy } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, Github, MapPin, Trophy } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
 import { site, projects, skills } from "@/lib/site";
 
@@ -33,7 +33,8 @@ function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div aria-hidden className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 md:py-36">
+        <div aria-hidden className="hero-glow absolute left-1/2 top-1/4 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:py-24">
           <div className="reveal max-w-3xl">
             <SectionLabel>hello_world.tsx</SectionLabel>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
@@ -55,6 +56,14 @@ function HomePage() {
               >
                 View projects <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+              <a
+                href={site.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <Github className="h-3.5 w-3.5" /> GitHub
+              </a>
               <a
                 href={site.resumeUrl}
                 download="Md-Nazim-Hossain_Resume.pdf"

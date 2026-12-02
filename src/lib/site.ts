@@ -3,10 +3,10 @@ export const site = {
   name: "Md Nazim Hossain",
   shortName: "Nazim",
   role: "Software Development Engineer",
-  tagline: "CSE Graduate · Brac University · MERN · AI/NLP",
+  tagline: "CSE Graduate · Brac University · Full-Stack · AI/NLP",
   location: "Dhaka, Bangladesh",
   pitch:
-    "CS graduate with hands-on experience in full-stack MERN development, AI, and Natural Language Processing. I apply transformer models and software engineering principles to build real-world solutions — always looking for opportunities to work at the architectural level.",
+    "Software engineer building full-stack products and practical AI systems — from MERN applications to offline security tooling and Bangla NLP.",
   resumeUrl: "/Reformated_Single_Page_CV_Md_Nazim_Hossain.pdf",
   cvUrl: "/Reformated_Multi_page_CV_Md_Nazim_Hossain.pdf",
   url: "https://SrothJr.github.io",
@@ -32,6 +32,14 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: "AI Log Analyzer",
+    description:
+      "An offline, LLM-powered security log analyzer that processes large server logs locally, preserves line-level evidence, correlates activity across chunks, and produces concise security reports under CPU-only resource constraints.",
+    tools: ["Python", "FastAPI", "React", "SQLite", "llama.cpp", "Qwen3.5"],
+    link: "https://github.com/SrothJr/ai-log-analyzer",
+    featured: true,
+  },
   {
     name: "NLP-Based Mental Health Detection",
     description:
@@ -251,4 +259,3 @@ export const awards = [
     link: "https://www.bracu.ac.bd/news/brac-university-hosts-cse471-project-showcase-fall-2025",
   },
 ];
-
