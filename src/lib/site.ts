@@ -6,7 +6,7 @@ export const site = {
   tagline: "CSE Graduate · Brac University · Full-Stack · AI/NLP",
   location: "Dhaka, Bangladesh",
   pitch:
-    "Software engineer building full-stack products and practical AI systems — from MERN applications to offline security tooling and Bangla NLP.",
+    "Software engineer building full-stack products and practical AI systems — from a live, Bangla-first campaign platform to RAG agents, price-forecasting pipelines and Bangla NLP.",
   resumeUrl: "/Reformated_Single_Page_CV_Md_Nazim_Hossain.pdf",
   cvUrl: "/Reformated_Multi_page_CV_Md_Nazim_Hossain.pdf",
   url: "https://SrothJr.github.io",
@@ -24,6 +24,7 @@ export type Project = {
   tools: string[];
   link?: string;
   demo?: string;
+  demoLabel?: string;
   award?: {
     title: string;
     link: string;
@@ -33,20 +34,48 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "NLP-Based Mental Health Detection",
+    description:
+      "Undergraduate thesis at Brac University. Engineered a low-resource Bangla NLP framework achieving 87.20% weighted F1-score for depression severity classification. Designed a decoupled LLM synthetic augmentation scheme (Qwen3-32B) during DAPT/TAPT, built a SigLIP cross-attention multimodal extension, and validated with LIME/SHAP explainability.",
+    tools: ["Python", "PyTorch", "Hugging Face", "Qwen3-32B", "SigLIP", "DAPT/TAPT", "LIME", "SHAP"],
+    link: "https://github.com/SrothJr/bangla-mh-nlp-thesis",
+    demo: "https://huggingface.co/spaces/SrothJr/bangla-depression-severity-classifier",
+    featured: true,
+  },
+  {
+    name: "Pathway Atlas",
+    description:
+      "A local-first, evidence-grounded career assistant: paste a job posting and get a cited skill-gap analysis, an ordered learning path and practice links over 970 ESCO/O*NET skill, tool and occupation cards. Hybrid retrieval (bge-m3 dense + sparse in Qdrant, weighted RRF) reaches hit@5 0.94 and MRR 0.84; 6 LLM-free tools are exposed through an MCP server, and a ReAct agent (Qwen3 via Ollama) has its citations verified in code.",
+    tools: ["Python", "RAG", "MCP", "Qdrant", "Ollama", "bge-m3", "Qwen3", "SQLite", "Docker"],
+    link: "https://github.com/SrothJr/pathway-atlas",
+    featured: true,
+  },
+  {
+    name: "Bangladesh Food Price Forecast",
+    description:
+      "End-to-end forecasting pipeline for 222 food items across every division of Bangladesh, built from daily prices of about 120 government (DAM) markets. A gradient-boosted model with calibrated 80% ranges beat the naive baseline 1–2 weeks ahead when backtested on 1,606 unseen series. GitHub Actions downloads, tests, retrains and redeploys a bilingual (English/Bangla) dashboard twice a week.",
+    tools: ["Python", "Pandas", "Scikit-learn", "NumPy", "JavaScript", "GitHub Actions"],
+    link: "https://github.com/SrothJr/bd-crop-price-forecast",
+    demo: "https://srothjr.github.io/bd-crop-price-forecast/",
+    demoLabel: "dashboard",
+    featured: true,
+  },
+  {
     name: "AI Log Analyzer",
     description:
-      "An offline, LLM-powered security log analyzer that processes large server logs locally, preserves line-level evidence, correlates activity across chunks, and produces concise security reports under CPU-only resource constraints.",
+      "An offline security analyzer that combines deterministic checks with a local LLM to flag brute force, account compromise, SQL injection, endpoint scans, path traversal and abnormal request rates. Uses tokenizer-aware, line-preserving chunking, cross-chunk correlation, evidence validation and prompt-injection safeguards, all on CPU-only llama.cpp.",
     tools: ["Python", "FastAPI", "React", "SQLite", "llama.cpp", "Qwen3.5"],
     link: "https://github.com/SrothJr/ai-log-analyzer",
     featured: true,
   },
   {
-    name: "NLP-Based Mental Health Detection",
+    name: "Vote for Komol",
     description:
-      "Undergraduate thesis at Brac University. Engineered a low-resource Bangla NLP framework achieving 87.20% weighted F1-score for depression severity classification. Designed a decoupled LLM synthetic augmentation scheme (Qwen3-32B) during DAPT/TAPT, built a SigLIP cross-attention multimodal extension, and validated with LIME/SHAP explainability.",
-    tools: ["Python", "PyTorch", "Hugging Face", "Qwen3-32B", "SigLIP", "DAPT/TAPT", "LIME", "SHAP"],
-    link: "https://github.com/SrothJr",
-    demo: "https://huggingface.co/spaces/SrothJr/bangla-depression-severity-classifier",
+      "Freelance build: the official Bangla-first, mobile-first campaign website for a Union Parishad chairman candidate, fast on cheap phones and slow networks. Includes an in-browser supporter poster maker using on-device AI (MediaPipe face detection and selfie segmentation), a moderated login-free supporter wall, role-based staff admin panels and shareable quote photocards.",
+    tools: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "MediaPipe", "Tailwind CSS", "Playwright"],
+    link: "https://github.com/SrothJr/voteforkomol",
+    demo: "https://voteforkomol.srjr.workers.dev",
+    demoLabel: "live site",
     featured: true,
   },
   {
@@ -62,29 +91,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: "Meal Sync",
-    description:
-      "A dynamic meal subscription platform connecting conscious consumers and bachelors with talented home chefs for regular homemade meals, providing skilled cooks a platform to turn their craft into secure earnings.",
-    tools: ["MERN", "MongoDB", "Express.js", "React", "Node.js", "MVC"],
-    link: "https://github.com/SrothJr/meal-sync",
-    featured: true,
-  },
-  {
-    name: "Student Help Desk",
-    description:
-      "A university help-desk platform for students — academic resources, course reviews, and peer Q&A. Led the development team for this university project.",
-    tools: ["HTML", "CSS", "PHP", "MySQL"],
-    link: "https://github.com/SrothJr/student-help-desk",
-    featured: true,
-  },
-  {
     name: "Song-Lyrics Genre Classification",
     description:
       "Built a 3-model soft-voting transformer ensemble (BERT, RoBERTa) in PyTorch and Hugging Face to classify 53K+ lyrics across 6 genres. Implemented class-weighted cross-entropy loss, achieving 0.56 Macro F1 at 0.66 accuracy. Deployed a live interactive demo on Hugging Face Spaces.",
     tools: ["Python", "PyTorch", "Hugging Face", "BERT", "RoBERTa", "Scikit-learn"],
     link: "https://github.com/SrothJr/song-lyrics-genre-nlp",
     demo: "https://huggingface.co/spaces/SrothJr/lyrics-genre-predictor",
-    featured: true,
+  },
+  {
+    name: "E-Commerce Shipping Delay Prediction",
+    description:
+      "CSE422 course project comparing Logistic Regression, Decision Tree, Neural Network, KNN and K-Means for predicting late deliveries on 10,999 shipping records, with outlier removal, encoding, scaling and class-imbalance handling. Tuned with GridSearchCV and 5-fold cross-validation; the Decision Tree performed best (0.73 ROC-AUC).",
+    tools: ["Python", "Scikit-learn", "TensorFlow/Keras", "Pandas", "Seaborn"],
+    link: "https://github.com/SrothJr/ml-performance-ecommerce-shipping",
   },
   {
     name: "hyprGesture",
@@ -92,7 +111,20 @@ export const projects: Project[] = [
       "A touchless gesture control system integrating an Arduino UNO and PAJ7620 sensor to seamlessly control a Linux desktop environment (Hyprland) across 3 operational modes. Built a continuous Python daemon running asynchronous shell subprocesses.",
     tools: ["Python", "C++", "Arduino", "PAJ7620", "PySerial", "Hyprland", "Linux"],
     link: "https://github.com/SrothJr/hyprGesture",
-    featured: true,
+  },
+  {
+    name: "Meal Sync",
+    description:
+      "A dynamic meal subscription platform connecting conscious consumers and bachelors with talented home chefs for regular homemade meals, providing skilled cooks a platform to turn their craft into secure earnings.",
+    tools: ["MERN", "MongoDB", "Express.js", "React", "Node.js", "MVC"],
+    link: "https://github.com/SrothJr/meal-sync",
+  },
+  {
+    name: "Student Help Desk",
+    description:
+      "A university help-desk platform for students — academic resources, course reviews, and peer Q&A. Led the development team for this university project.",
+    tools: ["HTML", "CSS", "PHP", "MySQL"],
+    link: "https://github.com/SrothJr/student-help-desk",
   },
   {
     name: "Drive Scraper",
@@ -127,15 +159,15 @@ export const projects: Project[] = [
 export const skills = [
   {
     title: "AI & Machine Learning",
-    body: "NLP, transformer models (BERT, LLMs), DAPT/TAPT pretraining, explainable AI (LIME, SHAP), PyTorch, and Hugging Face.",
+    body: "NLP, transformer models (BERT, LLMs), DAPT/TAPT pretraining, explainable AI (LIME, SHAP), PyTorch, Hugging Face, scikit-learn and TensorFlow/Keras.",
+  },
+  {
+    title: "LLM Systems & Data",
+    body: "RAG with hybrid search (dense + sparse, RRF), AI agents, MCP servers, Qdrant, Ollama, llama.cpp. Time-series forecasting and analysis with Pandas and NumPy.",
   },
   {
     title: "Web Development",
-    body: "Full-stack MERN with MySQL and MongoDB, following MVC architecture. React Native and Expo for mobile.",
-  },
-  {
-    title: "Python",
-    body: "OOP, data structures, and algorithm implementations. Data analysis, visualization, and computing with libraries.",
+    body: "Next.js, React, TypeScript, Node.js/Express and FastAPI with MongoDB, MySQL and SQLite. React Native and Expo for mobile; deployed on Cloudflare Workers, Render and Vercel.",
   },
   {
     title: "Media",
@@ -144,34 +176,64 @@ export const skills = [
 ];
 
 export const technologies = [
+  "Python",
+  "TypeScript",
+  "JavaScript",
   "Java",
   "C++",
   "C",
-  "Python",
-  "JavaScript",
-  "PHP",
   "SQL",
-  "MySQL",
-  "MongoDB",
-  "MERN",
+  "PHP",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express.js",
+  "FastAPI",
   "React Native",
   "Expo",
+  "Tailwind CSS",
+  "MongoDB",
+  "MySQL",
+  "SQLite",
   "PyTorch",
   "Hugging Face",
+  "Scikit-learn",
+  "Pandas",
+  "Qdrant",
+  "Ollama",
+  "Docker",
+  "Git",
+  "GitHub Actions",
+  "Cloudflare Workers",
   "Linux",
 ];
 
-export const experience = [
+export type Role = {
+  role: string;
+  org: string;
+  orgLink?: string;
+  location: string;
+  period: string;
+  points: string[];
+};
+
+export const experience: Role[] = [
   {
-    role: "Software Engineering Trainee",
-    org: "uSavior",
-    location: "Dhaka, BD",
-    period: "Jun 2024 — Jun 2025",
+    role: "Freelance Full-Stack Developer",
+    org: "Vote for Komol — Election Campaign",
+    orgLink: "https://voteforkomol.srjr.workers.dev",
+    location: "Bangladesh",
+    period: "Dec 2026 — Present",
     points: [
-      "Participated in technical discussions evaluating modern web architectures, algorithmic approaches, and full-stack development frameworks.",
-      "Analyzed real-world software design problems and collaborated on prototyping algorithmic solutions alongside senior developers.",
+      "Gathered requirements, then built and deployed the official Bangla-first, mobile-first campaign website for a chairman candidate, fast on cheap phones and slow networks.",
+      "Built an in-browser supporter poster maker using on-device AI (MediaPipe face detection and selfie segmentation with guided-filter edge refinement) that removes photo backgrounds with no server.",
+      "Implemented a moderated, login-free supporter wall (Turnstile spam checks, salted-hash IP rate limiting), staff authentication with role-based admin and moderation panels, and shareable quote photocards.",
+      "Stack: Next.js 16, React 19, TypeScript, Tailwind CSS, Cloudflare Workers & D1, Drizzle ORM, MediaPipe, Playwright.",
     ],
   },
+];
+
+export const leadership: Role[] = [
   {
     role: "General Secretary",
     org: "Revolution — Youth Development",

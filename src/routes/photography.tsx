@@ -23,9 +23,9 @@ export const Route = createFileRoute("/photography")({
 });
 
 const photos = [
-  { id: 1, src: "https://i.imgur.com/KWy1F5T.jpeg", alt: "Art Gallary Bamboo art" },
-  { id: 2, src: "https://i.imgur.com/pq1lRVr.jpeg", alt: "Elephent raoming market and collecting tax" },
-  { id: 3, src: "https://i.imgur.com/ZMij41L.jpeg", alt: "Boy crossing bamboo bridge Black and white" },
+  { id: 1, src: "https://i.imgur.com/KWy1F5T.jpeg", alt: "Bamboo art at an art gallery" },
+  { id: 2, src: "https://i.imgur.com/pq1lRVr.jpeg", alt: "Elephant roaming a market and collecting tax" },
+  { id: 3, src: "https://i.imgur.com/ZMij41L.jpeg", alt: "Boy crossing a bamboo bridge, black and white" },
   { id: 4, src: "https://i.imgur.com/7pORa6T.jpeg", alt: "Water lily" },
   { id: 5, src: "https://i.imgur.com/BrYGRod.jpeg", alt: "Cityscape Dhaka" },
   { id: 6, src: "https://i.imgur.com/kztC7a3.jpeg", alt: "Sylhet River" },

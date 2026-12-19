@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Trophy } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-import { site, education, priorEducation, experience, technologies, awards } from "@/lib/site";
+import { site, education, priorEducation, experience, leadership, technologies, awards, type Role } from "@/lib/site";
 import portrait from "@/assets/portrait.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -45,8 +45,8 @@ function AboutPage() {
         />
         <div className="space-y-4 text-muted-foreground">
           <p>
-            Passionate Computer Science student with hands-on experience in full-stack MERN
-            development, Artificial Intelligence, and Natural Language Processing. Adaptive to
+            Computer Science graduate from Brac University with hands-on experience in full-stack
+            development, Artificial Intelligence, Natural Language Processing, and data analysis. Adaptive to
             applying machine learning algorithms, transformer models, and software engineering
             principles to solve complex real-world problems. Looking for opportunities to work at
             the architectural level and build useful tools.
@@ -120,29 +120,13 @@ function AboutPage() {
       {/* Experience */}
       <section className="mt-16">
         <SectionLabel>experience</SectionLabel>
-        <ol className="mt-6 space-y-6">
-          {experience.map((e) => (
-            <li
-              key={`${e.org}-${e.role}`}
-              className="rounded-lg border border-border bg-card p-6"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-semibold">{e.role}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {e.org} · {e.location}
-                  </p>
-                </div>
-                <p className="font-mono text-xs text-muted-foreground">{e.period}</p>
-              </div>
-              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground marker:text-primary">
-                {e.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <RoleList roles={experience} />
+      </section>
+
+      {/* Leadership & Volunteering */}
+      <section className="mt-16">
+        <SectionLabel>leadership_and_volunteering</SectionLabel>
+        <RoleList roles={leadership} />
       </section>
 
       {/* Awards & Honors */}
@@ -190,5 +174,42 @@ function AboutPage() {
         </ul>
       </section>
     </div>
+  );
+}
+
+function RoleList({ roles }: { roles: Role[] }) {
+  return (
+    <ol className="mt-6 space-y-6">
+      {roles.map((e) => (
+        <li key={`${e.org}-${e.role}`} className="rounded-lg border border-border bg-card p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 className="text-base font-semibold">{e.role}</h3>
+              <p className="text-sm text-muted-foreground">
+                {e.orgLink ? (
+                  <a
+                    href={e.orgLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+                  >
+                    {e.org} <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  e.org
+                )}{" "}
+                · {e.location}
+              </p>
+            </div>
+            <p className="font-mono text-xs text-muted-foreground">{e.period}</p>
+          </div>
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground marker:text-primary">
+            {e.points.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
   );
 }

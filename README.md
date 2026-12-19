@@ -17,12 +17,12 @@
 
 ## 👨‍💻 About Me
 
-I am a **Computer Science and Engineering (CSE) graduate from Brac University** (Summer 2026) based in Dhaka, Bangladesh. With a strong foundation in full-stack MERN development, Artificial Intelligence, and Natural Language Processing, I enjoy working at the architectural level to design robust, intelligent, and scalable applications.
+I am a **Computer Science and Engineering (CSE) graduate from Brac University** (Summer 2026) based in Dhaka, Bangladesh. With a strong foundation in full-stack development, Artificial Intelligence, Natural Language Processing, and data analysis, I enjoy working at the architectural level to design robust, intelligent, and scalable applications.
 
 - 🎓 **B.Sc. in Computer Science and Engineering**, Brac University (CGPA: **3.78 / 4.00**, Major CGPA: **3.90 / 4.00**, completed 136/136 credits).
 - 🏆 **2nd Runners Up** at the **CSE471 Project Demonstration, Brac University** for [GardeniAR](https://github.com/SrothJr/gardeniAR) ([Official Announcement](https://www.bracu.ac.bd/news/brac-university-hosts-cse471-project-showcase-fall-2025)).
 - 🔬 **Undergraduate Thesis**: Low-resource Bangla NLP mental health detection with transformer models, DAPT/TAPT pretraining, and LIME/SHAP explainability (87.20% weighted F1).
-- 💼 **Former Software Engineering Trainee** at **uSavior** (June 2024 – June 2025).
+- 💼 **Freelance Full-Stack Developer** for the [Vote for Komol](https://voteforkomol.srjr.workers.dev) election campaign (Dec 2026 – Present).
 - 📷 **Passionate Photographer & Cinematographer** on the side.
 
 ---
@@ -31,10 +31,11 @@ I am a **Computer Science and Engineering (CSE) graduate from Brac University** 
 
 | Category | Technologies & Tools |
 | :--- | :--- |
-| **AI & Machine Learning** | Natural Language Processing (NLP), Transformer Models (BERT, RoBERTa, LLMs), Domain-Adaptive Pretraining (DAPT/TAPT), Explainable AI (LIME, SHAP), PyTorch, Hugging Face, Scikit-learn |
+| **AI & Machine Learning** | Natural Language Processing (NLP), Transformer Models (BERT, RoBERTa, LLMs), Domain-Adaptive Pretraining (DAPT/TAPT), Explainable AI (LIME, SHAP), PyTorch, Hugging Face, Scikit-learn, TensorFlow/Keras |
+| **LLM Systems & Data Science** | RAG, Hybrid Search (Dense + Sparse, RRF), AI Agents, Model Context Protocol (MCP), Qdrant, Ollama, llama.cpp, Time-Series Forecasting, Gradient Boosting, Pandas, NumPy, Matplotlib |
 | **Programming Languages** | Python, C++, C, Java, JavaScript (ES6+), TypeScript, SQL, PHP |
-| **Web & Mobile Development** | MERN Stack (MongoDB, Express.js, React, Node.js), React Native, Expo, HTML5, CSS3, Tailwind CSS, RESTful APIs, MVC Architecture |
-| **Tools, Cloud & Platforms** | Git, GitHub, Linux, Vite, Render, Vercel, MySQL, Arduino IDE, PySerial, I2C Protocol |
+| **Web & Mobile Development** | Next.js, FastAPI, MERN Stack (MongoDB, Express.js, React, Node.js), React Native, Expo, HTML5, CSS3, Tailwind CSS, RESTful APIs, MVC Architecture |
+| **Tools, Cloud & Platforms** | Git, GitHub, GitHub Actions (CI/CD), Docker, Linux, Vite, Cloudflare Workers, Render, Vercel, SQLite, MySQL, Arduino IDE, PySerial, I2C Protocol |
 | **Media & Creative** | Photography, Cinematography, Digital Photo & Video Editing (Adobe Lightroom, Premiere Pro) |
 
 ---
@@ -44,33 +45,35 @@ I am a **Computer Science and Engineering (CSE) graduate from Brac University** 
 ### 1. 🧠 [NLP-Based Mental Health Detection (Undergraduate Thesis)](https://huggingface.co/spaces/SrothJr/bangla-depression-severity-classifier)
 - **Description**: Low-resource Bangla NLP framework achieving **87.20% weighted F1-score** for depression severity classification. Designed a decoupled synthetic augmentation scheme (Qwen3-32B) during DAPT/TAPT, built a SigLIP cross-attention multimodal extension, and validated with LIME/SHAP explainability.
 - **Stack**: `Python`, `PyTorch`, `Hugging Face Transformers`, `Qwen3-32B`, `SigLIP`, `DAPT/TAPT`, `LIME`, `SHAP`
-- **Links**: [Live Interactive Demo on Hugging Face Spaces ↗](https://huggingface.co/spaces/SrothJr/bangla-depression-severity-classifier) · [GitHub Profile](https://github.com/SrothJr)
+- **Links**: [Live Interactive Demo on Hugging Face Spaces ↗](https://huggingface.co/spaces/SrothJr/bangla-depression-severity-classifier) · [GitHub Repository ↗](https://github.com/SrothJr/bangla-mh-nlp-thesis)
 
-### 2. 🌿 [GardeniAR (AI Gardening Assistant with AR)](https://github.com/SrothJr/gardeniAR) — 🏆 2nd Runners Up Award
+### 2. 🧭 [Pathway Atlas (RAG, MCP Server & AI Agent)](https://github.com/SrothJr/pathway-atlas)
+- **Description**: Local-first, evidence-grounded career assistant that turns a pasted job posting into a cited skill-gap analysis, an ordered learning path and practice links over 970 ESCO/O*NET cards. Hybrid retrieval (bge-m3 dense + sparse in Qdrant, weighted RRF) reaches **hit@5 0.94, MRR 0.84**; 6 LLM-free tools exposed via an MCP server; ReAct agent with citations verified in code.
+- **Stack**: `Python`, `Qdrant`, `Ollama`, `bge-m3`, `Qwen3`, `MCP`, `SQLite`, `Docker`, `GitHub Actions`
+- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/pathway-atlas)
+
+### 3. 🧅 [Bangladesh Food Price Forecast](https://github.com/SrothJr/bd-crop-price-forecast)
+- **Description**: Forecasts for **222 food items across every division** from ~120 government (DAM) markets. Gradient-boosted model with calibrated 80% ranges beat the naive baseline 1–2 weeks ahead on 1,606 backtested series. GitHub Actions retrains and redeploys a bilingual dashboard twice a week.
+- **Stack**: `Python`, `Pandas`, `Scikit-learn`, `NumPy`, `JavaScript`, `GitHub Actions`, `GitHub Pages`
+- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/bd-crop-price-forecast) · [Live Dashboard ↗](https://srothjr.github.io/bd-crop-price-forecast/)
+
+### 4. 🛡️ [Local AI Security Log Analyzer](https://github.com/SrothJr/ai-log-analyzer)
+- **Description**: Offline analyzer combining deterministic checks with a local LLM to flag brute force, account compromise, SQL injection, endpoint scans, path traversal and abnormal request rates, with line-preserving chunking, cross-chunk correlation and prompt-injection safeguards on CPU-only llama.cpp.
+- **Stack**: `Python`, `FastAPI`, `React`, `SQLite`, `llama.cpp`, `Qwen3.5`
+- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/ai-log-analyzer)
+
+### 5. 🗳️ [Vote for Komol (Freelance)](https://github.com/SrothJr/voteforkomol)
+- **Description**: Official Bangla-first, mobile-first campaign website with an on-device AI poster maker (MediaPipe), a moderated login-free supporter wall, role-based staff admin panels and shareable photocards.
+- **Stack**: `Next.js`, `TypeScript`, `Cloudflare Workers & D1`, `Drizzle ORM`, `MediaPipe`, `Tailwind CSS`, `Playwright`
+- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/voteforkomol) · [Live Site ↗](https://voteforkomol.srjr.workers.dev)
+
+### 6. 🌿 [GardeniAR (AI Gardening Assistant with AR)](https://github.com/SrothJr/gardeniAR) — 🏆 2nd Runners Up Award
 - **Description**: Cross-platform AI-enriched gardening assistant featuring dual-mode AR Weed Identification (Gemini Multimodal + React-Webcam) for real-time invasive species detection, task management, and weather precautions.
 - **Award**: **2nd Runners Up — CSE471 Project Showcase**, Brac University ([News Link](https://www.bracu.ac.bd/news/brac-university-hosts-cse471-project-showcase-fall-2025))
 - **Stack**: `React Native`, `Expo`, `MERN`, `MongoDB`, `Gemini Multimodal`, `MVC Architecture`
 - **Links**: [GitHub Repository ↗](https://github.com/SrothJr/gardeniAR)
 
-### 3. 🎵 [Song-Lyrics Genre Classification](https://github.com/SrothJr/song-lyrics-genre-nlp)
-- **Description**: 3-model soft-voting transformer ensemble (BERT, RoBERTa) trained on 53K+ lyrics across 6 genres. Handled severe class imbalance using class-weighted cross-entropy loss, reaching **0.56 Macro F1 at 0.66 accuracy**.
-- **Stack**: `Python`, `PyTorch`, `Hugging Face Transformers`, `BERT`, `RoBERTa`, `Scikit-learn`
-- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/song-lyrics-genre-nlp) · [Live Demo on Hugging Face Spaces ↗](https://huggingface.co/spaces/SrothJr/lyrics-genre-predictor)
-
-### 4. 🍱 [Meal Sync](https://github.com/SrothJr/meal-sync)
-- **Description**: Dynamic meal subscription platform connecting conscious consumers and bachelors with talented home chefs for regular homemade meals, providing skilled cooks a platform for secure earnings.
-- **Stack**: `MERN Stack`, `MongoDB`, `Express.js`, `React`, `Node.js`, `MVC Architecture`
-- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/meal-sync)
-
-### 5. 🖐️ [hyprGesture (Embedded Linux Gesture Controller)](https://github.com/SrothJr/hyprGesture)
-- **Description**: Touchless gesture controller interfacing an Arduino UNO and PAJ7620 sensor with the Hyprland window manager. Powered by a continuous Python serial daemon running asynchronous shell subprocesses to execute 27 gesture actions across 3 modes.
-- **Stack**: `Python`, `C++`, `Arduino`, `PAJ7620`, `PySerial`, `Hyprland`, `Linux`
-- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/hyprGesture)
-
-### 6. 🎓 [Student Help Desk](https://github.com/SrothJr/student-help-desk)
-- **Description**: University help-desk portal for students containing academic resources, course reviews, and peer Q&A. Led the development team for this project.
-- **Stack**: `HTML`, `CSS`, `PHP`, `MySQL`
-- **Links**: [GitHub Repository ↗](https://github.com/SrothJr/student-help-desk)
+More on the [Projects page](https://SrothJr.github.io/projects): Song-Lyrics Genre Classification, E-Commerce Shipping Delay Prediction, hyprGesture, Meal Sync, Student Help Desk and others.
 
 ---
 
@@ -99,9 +102,8 @@ I am a **Computer Science and Engineering (CSE) graduate from Brac University** 
 
 ## 💼 Experience & Leadership
 
-- **Software Engineering Trainee** — [uSavior](https://usavior.com) *(Jun 2024 – Jun 2025)*
-  - Participated in architectural and technical discussions evaluating modern web architectures and full-stack development frameworks.
-  - Prototyped algorithmic solutions and collaborated with senior engineers on real-world software design problems.
+- **Freelance Full-Stack Developer** — [Vote for Komol](https://voteforkomol.srjr.workers.dev) election campaign *(Dec 2026 – Present)*
+  - Built and deployed a Bangla-first, mobile-first campaign site with an on-device AI poster maker, moderated supporter wall and role-based admin panels (Next.js, TypeScript, Cloudflare Workers & D1).
 - **General Secretary** — [Revolution – Youth Development](https://revolutionyd.org) *(Oct 2022 – Present)*
   - Encouraging youth participation in community-driven social work; organized initiatives for street children welfare.
 - **Advisor & General Secretary** — *Photography Club of Rouf College* *(Nov 2019 – Dec 2022)*

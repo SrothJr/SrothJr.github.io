@@ -94,17 +94,25 @@ function HomePage() {
         <div className="grid gap-6 md:grid-cols-3">
           <div className="md:col-span-1">
             <SectionLabel>currently</SectionLabel>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Undergraduate Thesis</h2>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Freelance &amp; open to roles</h2>
           </div>
           <div className="md:col-span-2">
             <p className="text-muted-foreground">
-              Finalizing an undergraduate thesis on NLP-based mental health detection — building a
-              low-resource Bangla NLP framework for depression severity classification using transformer
-              models, DAPT/TAPT pretraining, and LIME/SHAP explainability. Achieved 87.20% weighted
-              F1-score.
+              Building and maintaining the official Bangla-first campaign website for{" "}
+              <a
+                href="https://voteforkomol.srjr.workers.dev"
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
+              >
+                Vote for Komol
+              </a>{" "}
+              as a freelance full-stack developer, with an on-device AI poster maker, a moderated
+              supporter wall and role-based admin panels. Recently graduated from Brac University
+              (CGPA 3.78) and open to software engineering and AI internships and roles.
             </p>
             <p className="mt-3 font-mono text-xs text-muted-foreground">
-              Brac University · Dhaka, BD · Summer 2026 (Graduated)
+              Next.js · TypeScript · Cloudflare Workers · Dhaka, BD
             </p>
           </div>
         </div>
@@ -165,7 +173,7 @@ function HomePage() {
                     title="Live Demo"
                     className="rounded-md px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground hover:bg-secondary"
                   >
-                    demo ↗
+                    {p.demoLabel ?? "demo"} ↗
                   </a>
                 )}
                 <a

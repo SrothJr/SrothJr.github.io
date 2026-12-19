@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "A selection of projects by Md Nazim Hossain — from AR-enriched gardening apps to subscription meal platforms and developer tools.",
+          "Projects by Md Nazim Hossain: Bangla NLP research, RAG and MCP agents, food price forecasting, offline AI security tooling, and full-stack web apps.",
       },
       { property: "og:title", content: "Projects — Md Nazim Hossain" },
       {
         property: "og:description",
         content:
-          "MERN-stack apps, React Native + AR experiments, automation tools, and learning projects.",
+          "AI/NLP research, LLM systems, data science pipelines, full-stack apps, and learning projects.",
       },
     ],
   }),
@@ -31,7 +31,7 @@ function ProjectsPage() {
         Things I've built.
       </h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        A mix of full-stack apps, side experiments, and learning projects.
+        AI and data projects, full-stack apps, side experiments, and learning projects.
       </p>
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -70,7 +70,7 @@ function ProjectsPage() {
                       title="Live Demo"
                       className="rounded-md p-1.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      demo ↗
+                      {p.demoLabel ?? "demo"} ↗
                     </a>
                   )}
                   <a
