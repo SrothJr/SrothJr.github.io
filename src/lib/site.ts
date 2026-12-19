@@ -18,6 +18,67 @@ export const site = {
   },
 } as const;
 
+// Per-page <title>, description and share-preview text. Used by the router at
+// runtime and baked into static HTML files at build time (see vite.config.ts).
+export type PageMeta = { title: string; description: string; ogTitle?: string; ogDescription?: string };
+
+export const pageMeta = {
+  "/": {
+    title: "Md Nazim Hossain — Software Development Engineer",
+    description:
+      "Software engineer and CSE graduate from Brac University building full-stack products and practical AI systems: Bangla NLP, RAG agents, forecasting pipelines and web apps.",
+    ogTitle: "Md Nazim Hossain — Software Engineer",
+    ogDescription:
+      "Portfolio, projects, and photography from Md Nazim Hossain — Dhaka-based software engineer.",
+  },
+  "/about": {
+    title: "About — Md Nazim Hossain",
+    description:
+      "About Md Nazim Hossain — CSE Graduate at Brac University (CGPA 3.78), freelance full-stack developer, and youth-development advocate.",
+    ogDescription: "Education, experience, and the story behind a Dhaka-based engineer and photographer.",
+  },
+  "/projects": {
+    title: "Projects — Md Nazim Hossain",
+    description:
+      "Projects by Md Nazim Hossain: Bangla NLP research, RAG and MCP agents, food price forecasting, offline AI security tooling, and full-stack web apps.",
+    ogDescription: "AI/NLP research, LLM systems, data science pipelines, full-stack apps, and learning projects.",
+  },
+  "/photography": {
+    title: "Photography — Md Nazim Hossain",
+    description: "A visual diary by Md Nazim Hossain — frames from Dhaka and beyond.",
+    ogDescription: "Frames, light, and stories — a visual side project.",
+  },
+  "/contact": {
+    title: "Contact — Md Nazim Hossain",
+    description: "Get in touch with Md Nazim Hossain — email, phone, LinkedIn, and GitHub.",
+    ogDescription: "Reach out for collaborations, freelance work, or a friendly conversation.",
+  },
+} satisfies Record<string, PageMeta>;
+
+export type PagePath = keyof typeof pageMeta;
+
+/** Meta tags for a page, in the shape TanStack Router's `head` expects. */
+export type MetaTag =
+  | { title: string }
+  | { name: string; content: string }
+  | { property: string; content: string };
+
+export function metaTags(path: PagePath): MetaTag[] {
+  const m: PageMeta = pageMeta[path];
+  const url = path === "/" ? site.url : `${site.url}${path}`;
+  return [
+    { title: m.title },
+    { name: "description", content: m.description },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: url },
+    { property: "og:title", content: m.ogTitle ?? m.title },
+    { property: "og:description", content: m.ogDescription ?? m.description },
+    { property: "og:image", content: `${site.url}/og-portrait.jpg` },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: `${site.url}/og-portrait.jpg` },
+  ];
+}
+
 export type Project = {
   name: string;
   description: string;

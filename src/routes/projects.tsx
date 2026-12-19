@@ -1,25 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Trophy } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-import { projects, site } from "@/lib/site";
+import { projects, site, metaTags } from "@/lib/site";
 
 export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Projects — Md Nazim Hossain" },
-      {
-        name: "description",
-        content:
-          "Projects by Md Nazim Hossain: Bangla NLP research, RAG and MCP agents, food price forecasting, offline AI security tooling, and full-stack web apps.",
-      },
-      { property: "og:title", content: "Projects — Md Nazim Hossain" },
-      {
-        property: "og:description",
-        content:
-          "AI/NLP research, LLM systems, data science pipelines, full-stack apps, and learning projects.",
-      },
-    ],
-  }),
+  head: () => ({ meta: metaTags("/projects") }),
   component: ProjectsPage,
 });
 

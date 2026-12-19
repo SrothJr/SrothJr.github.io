@@ -1,24 +1,11 @@
 import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import { metaTags } from "@/lib/site";
 import { SectionLabel } from "@/components/section-label";
 
 export const Route = createFileRoute("/photography")({
-  head: () => ({
-    meta: [
-      { title: "Photography — Md Nazim Hossain" },
-      {
-        name: "description",
-        content:
-          "A visual diary by Md Nazim Hossain — frames from Dhaka and beyond.",
-      },
-      { property: "og:title", content: "Photography — Md Nazim Hossain" },
-      {
-        property: "og:description",
-        content: "Frames, light, and stories — a visual side project.",
-      },
-    ],
-  }),
+  head: () => ({ meta: metaTags("/photography") }),
   component: PhotographyPage,
 });
 

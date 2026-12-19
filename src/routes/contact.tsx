@@ -1,23 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Phone, Github, Linkedin, MapPin, ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-import { site } from "@/lib/site";
+import { site, metaTags } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Md Nazim Hossain" },
-      {
-        name: "description",
-        content: "Get in touch with Md Nazim Hossain — email, phone, LinkedIn, and GitHub.",
-      },
-      { property: "og:title", content: "Contact — Md Nazim Hossain" },
-      {
-        property: "og:description",
-        content: "Reach out for collaborations, freelance work, or a friendly conversation.",
-      },
-    ],
-  }),
+  head: () => ({ meta: metaTags("/contact") }),
   component: ContactPage,
 });
 

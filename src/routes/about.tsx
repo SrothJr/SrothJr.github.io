@@ -1,28 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Trophy } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-import { site, education, priorEducation, experience, leadership, technologies, awards, type Role } from "@/lib/site";
+import { site, education, priorEducation, experience, leadership, technologies, awards, type Role, metaTags } from "@/lib/site";
 import portrait from "@/assets/portrait.jpg";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Md Nazim Hossain" },
-      {
-        name: "description",
-        content:
-          "About Md Nazim Hossain — CSE Graduate at Brac University (CGPA 3.78), software engineer, and youth-development advocate.",
-      },
-      { property: "og:title", content: "About — Md Nazim Hossain" },
-      {
-        property: "og:description",
-        content:
-          "Education, experience, and the story behind a Dhaka-based engineer and photographer.",
-      },
-      { property: "og:image", content: `${site.url}/og-portrait.jpg` },
-      { name: "twitter:image", content: `${site.url}/og-portrait.jpg` },
-    ],
-  }),
+  head: () => ({ meta: metaTags("/about") }),
   component: AboutPage,
 });
 

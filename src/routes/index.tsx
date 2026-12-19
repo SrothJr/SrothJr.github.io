@@ -1,27 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, ExternalLink, Github, MapPin, Trophy } from "lucide-react";
 import { SectionLabel } from "@/components/section-label";
-import { site, projects, skills } from "@/lib/site";
+import { site, projects, skills, metaTags } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Md Nazim Hossain — Software Development Engineer" },
-      {
-        name: "description",
-        content:
-          "Full-stack MERN & AI/NLP engineer, CSE graduate from Brac University. Portfolio, research thesis, and software projects.",
-      },
-      { property: "og:title", content: "Md Nazim Hossain — Software Engineer" },
-      {
-        property: "og:description",
-        content:
-          "Portfolio, projects, and photography from Md Nazim Hossain — Dhaka-based software engineer.",
-      },
-      { property: "og:image", content: `${site.url}/og-portrait.jpg` },
-      { name: "twitter:image", content: `${site.url}/og-portrait.jpg` },
-    ],
-  }),
+  head: () => ({ meta: metaTags("/") }),
   component: HomePage,
 });
 
